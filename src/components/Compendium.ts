@@ -1,8 +1,5 @@
 import { h } from "../h";
 import { ROWS as Ys } from "../data";
-import { OTHER } from "../other";
-
-const ORDER = ["sa2", "sa3", "ma1", "inclass"];
 
 export function Compendium() {
   const revised = Ys.filter((r) => r.status === "revised");
@@ -62,37 +59,6 @@ export function Compendium() {
           h.jsx("h3", { className: "table__group", children: "Other assignments" }),
           rest.map((r, i) => h.jsx(row, { row: r, i }, r.title)),
         ],
-      }),
-      h.jsxs("div", {
-        className: "compendium__texts",
-        children: ORDER.map((id) => {
-          const other = OTHER[id];
-          const meta = {
-            sa2: { label: "Short Assignment 2", title: "Memory, History & Perspective" },
-            sa3: { label: "Short Assignment 3", title: "Part 1: Research Question" },
-            ma1: { label: "Major Assignment 1", title: "Who and what to believe" },
-            inclass: { label: "In-class writing", title: "The Southern Imaginary" },
-          }[id];
-          return h.jsxs("article", {
-            className: "other",
-            id: "other-" + id,
-            children: [
-              h.jsx("p", { className: "other__kind", children: meta.label }),
-              h.jsx("h3", { className: "other__title", children: meta.title }),
-              other.title !== meta.title
-                ? h.jsx("p", { className: "other__essay-title", children: other.title })
-                : null,
-              other.blocks
-                .filter((b) => b.k !== "h1")
-                .map((b, i) =>
-                  h.jsx(b.k === "h2" ? "h4" : b.k === "quote" ? "blockquote" : "p", {
-                    className: b.k === "h2" ? "other__h2" : b.k === "quote" ? "other__quote" : "other__p",
-                    dangerouslySetInnerHTML: { __html: b.html },
-                  }, i),
-                ),
-            ],
-          });
-        }),
       }),
     ],
   });
