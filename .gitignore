@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vite/
+cache/
+.taste-skill/
+*.log
+Thumbs.db
+.DS_Store
